@@ -112,7 +112,6 @@ p.fuente:empty{display:none}
 }
 /* embebido en otra web (iframe) */
 html.embed .hero,html.embed .corner.tl,html.embed #panelAssembly .eyebrow,html.embed #panelAssembly .head,html.embed .keys{display:none}
-html.embed,html.embed body{background:transparent}
 html.embed .spot{background:radial-gradient(ellipse 70% 60% at 50% 40%,#151922 0%,#07080b 50%,#000 80%)}
 html.embed .panel{padding-top:22px}
 @media (max-width:760px){html.embed{--sheet-peek:96px}html.embed .panel{padding-top:4px}}
