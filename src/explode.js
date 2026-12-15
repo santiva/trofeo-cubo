@@ -477,6 +477,8 @@ function mount(host, opts = {}) {
   function updEngraving() { const c = readConfig(); setRoute(c.race); engr.draw(c, state.focus >= 0 ? 'iri' : 'line'); }
   if (config) { config.addEventListener('input', () => setTimeout(updEngraving, 0)); config.addEventListener('change', updEngraving);
     config.addEventListener('focusin', ev => { if (state.ready && !narrow() && state.focus !== 0 && ev.target.matches && ev.target.matches('[data-tcx-name],[data-tcx-time],[data-tcx-year]')) isolate(0); }); }
+  // El navegador restaura la maratón elegida (recarga / volver atrás) después de arrancar el visor: resincroniza grabado y recorrido
+  ['load', 'pageshow'].forEach(n => window.addEventListener(n, () => { updEngraving(); setTimeout(updEngraving, 250); setTimeout(updEngraving, 1000); }));
   state.setEngraving = d => { engr.draw(Object.assign({}, engr.get(), d)); };
   if (document.fonts && document.fonts.load) document.fonts.load('400 20px "JetBrains Mono"').then(updEngraving).catch(() => {});
 
