@@ -1,0 +1,96 @@
+.tcx{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:#0a0a0a;--ln:#1e1f21;--ln2:#323438;--fg:#f2f2f2;--soft:#c9cacc;--mu:#8a8c90;--dim:#55575b;position:relative;background:var(--bg);color:var(--fg);font-family:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.tcx *{box-sizing:border-box}
+.tcx-in{position:relative}
+.tcx-frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,440px);height:clamp(620px,calc(100svh - 64px),920px)}
+.tcx-stage{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.tcx-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+.tcx-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .45s ease .05s}
+.tcx-lines.on{opacity:1}
+.tcx-lines line{stroke:#d0d0d0;stroke-width:.6;opacity:.38}
+.tcx-lines circle{fill:#e6e6e6;stroke:var(--bg);stroke-width:1}
+.tcx-labels{position:absolute;inset:0;pointer-events:none;opacity:0}
+.tcx-labels.on{opacity:1;transition:opacity .45s ease .05s}
+.tcx-lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:400;letter-spacing:.005em;color:var(--soft);pointer-events:auto;cursor:pointer;padding:3px 0;transition:color .3s}
+.tcx-labels:not(.on) .tcx-lb{pointer-events:none}
+.tcx-lb span{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-right:.8em;transition:color .3s}
+.tcx-lb b{font-weight:inherit}
+.tcx-narrow .tcx-lb b{display:none}
+.tcx-narrow .tcx-lb span{margin:0;color:var(--soft)}
+.tcx-lb.hl,.tcx-lb.hl span{color:#fff}
+.tcx-load{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.02em;color:var(--dim)}
+.tcx-ready .tcx-load{display:none}
+.tcx-part{position:absolute;left:clamp(16px,3vw,40px);top:clamp(16px,3vw,36px);z-index:2;max-width:300px;animation:tcxin .4s ease}
+.tcx-part[hidden]{display:none}
+@keyframes tcxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tcx .tcx-pt{margin:0;display:flex;align-items:baseline;gap:12px}
+.tcx-pn{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.tcx-pname{font-size:22px;font-weight:300;letter-spacing:-.015em;color:var(--fg)}
+.tcx .tcx-pov{margin:8px 0 18px;font-size:13px;line-height:1.5;color:var(--mu)}
+.tcx-nav{display:flex;align-items:center;gap:8px}
+.tcx-nav button{height:36px;min-width:36px;display:inline-grid;place-items:center;background:transparent;color:var(--fg);border:1px solid var(--ln2);border-radius:999px;padding:0;font:400 12.5px/1 inherit;font-family:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+
+.tcx-nav button:focus-visible,.tcx-btn:focus-visible{outline:1px solid #fff;outline-offset:2px}
+.tcx-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tcx-nav .tcx-back{padding:0 16px;margin-left:6px}
+.tcx-bar{position:absolute;left:50%;bottom:clamp(20px,3vw,36px);transform:translateX(-50%);width:min(520px,calc(100% - 40px));display:flex;align-items:center;gap:22px;z-index:2}
+.tcx-btn{flex:none;background:transparent;color:var(--fg);border:1px solid var(--ln2);border-radius:999px;height:40px;min-width:118px;padding:0 20px;font:400 13px/1 inherit;font-family:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+
+.tcx-sl{position:relative;flex:1;height:40px;display:flex;align-items:center}
+.tcx-sl input{width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;height:40px;cursor:pointer}
+.tcx-sl input:focus-visible{outline:none}
+.tcx-sl input::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,#e6e6e6 var(--p,0%),var(--ln2) var(--p,0%))}
+.tcx-sl input::-moz-range-track{height:1px;background:var(--ln2)}
+.tcx-sl input::-moz-range-progress{height:1px;background:#e6e6e6}
+.tcx-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6.5px;background:#fff;border:0;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.06);transition:box-shadow .3s}
+.tcx-sl input:hover::-webkit-slider-thumb,.tcx-sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 9px rgba(255,255,255,.1)}
+.tcx-sl input::-moz-range-thumb{width:14px;height:14px;background:#fff;border:0;border-radius:50%}
+.tcx-iso .tcx-bar{opacity:.35;transition:opacity .3s}.tcx-iso .tcx-bar:hover{opacity:1}
+.tcx-panel{position:relative;display:flex;align-items:center;min-height:0;overflow:auto;padding:40px clamp(24px,3.6vw,64px) 40px 8px;scrollbar-width:thin;scrollbar-color:#2a2a2a transparent}
+.tcx-slot{width:100%;margin:auto 0}
+.tcx-nogl .tcx-stage{display:grid;place-items:center}
+.tcx-nogl .tcx-bar{display:none}
+@media (max-width:767px){
+  .tcx-frame{display:block;height:auto}
+  .tcx-stage{height:min(76svh,620px);min-height:440px}
+  .tcx-part{left:20px;right:20px;top:14px;max-width:none}
+  .tcx-pname{font-size:20px}
+  .tcx .tcx-pov{margin:6px 0 14px}
+  .tcx-bar{width:calc(100% - 40px);gap:16px;bottom:16px}
+  .tcx-btn{min-width:0;height:40px;padding:0 18px}
+  .tcx-panel{display:block;overflow:visible;padding:20px 22px 72px}
+}
+/* panel de compra (formulario Liquid que el tema mete en [data-tcx-config]) */
+.tcx-config{font-family:inherit;color:var(--fg)}
+.tcx-config fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
+.tcx-config .tcx-ph{margin:0 0 36px}
+.tcx-config .tcx-ph h2{margin:0;font-size:clamp(30px,2.6vw,40px);font-weight:200;letter-spacing:-.03em;line-height:1.05;color:var(--fg)}
+.tcx-config .tcx-ph .tcx-pr{margin:14px 0 0;font-size:17px;font-weight:300;color:var(--fg);font-variant-numeric:tabular-nums}
+.tcx-config .tcx-ph .tcx-pr small{margin-left:10px;font-size:12px;color:var(--mu);font-weight:300}
+.tcx-config legend{display:block;margin:0 0 12px;padding:0;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mu);text-transform:none}
+.tcx-config .races{display:flex;flex-wrap:wrap;gap:8px}
+.tcx-config .races label{position:relative;cursor:pointer;display:block}
+.tcx-config .races input{position:absolute;opacity:0;pointer-events:none}
+.tcx-config .races span{display:block;background:transparent;border:1px solid var(--ln2);border-radius:999px;padding:9px 15px;font-size:13px;line-height:1;color:var(--soft);transition:border-color .3s,color .3s,background .3s}
+
+.tcx-config .races input:checked+span{border-color:var(--fg);background:var(--fg);color:#0a0a0a}
+.tcx-config .races input:focus-visible+span{outline:1px solid #fff;outline-offset:2px}
+.tcx-config .races input:disabled+span{opacity:.35;cursor:not-allowed}
+.tcx-config .races span::after{content:none;display:none}
+.tcx-config .f{display:block;margin:0 0 18px}
+.tcx-config .f span{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spacing:0;text-transform:none;font-weight:400}
+.tcx-config .f input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ln2);color:var(--fg);font:300 18px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;padding:8px 0;outline:none;border-radius:0;box-shadow:none;transition:border-color .3s}
+.tcx-config .f input::placeholder{color:#4a4c50}
+.tcx-config .f input:focus{border-color:var(--fg)}
+.tcx-config .f input.bad{border-color:#e5484d}
+.tcx-config .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tcx-config .row .f{margin-bottom:0}
+.tcx-config .err{font-size:12.5px;line-height:1.45;color:#ff8a8a;margin:14px 0 0}
+.tcx-config .err:empty{display:none}
+.tcx-config .tcx-add{width:100%;height:52px;background:var(--fg);color:#0a0a0a;border:0;border-radius:999px;font:400 15px/1 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;cursor:pointer;transition:background .3s,transform .3s}
+
+.tcx-config .tcx-add:active{transform:scale(.99)}
+.tcx-config .tcx-add[disabled]{opacity:.4;cursor:not-allowed}
+.tcx-config .tcx-add:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.tcx h1,.tcx h2,.tcx h3,.tcx h4{text-transform:none}
+@media (max-width:767px){.tcx-config .tcx-ph{margin-bottom:28px}}
+@media (hover:hover){.tcx-nav button:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-btn:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-config .races label:hover input:not(:checked)+span{border-color:#6a6c70;color:var(--fg)}.tcx-config .tcx-add:hover{background:#fff}}
