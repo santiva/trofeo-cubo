@@ -354,8 +354,27 @@ function mount(host, opts = {}) {
   function setEx(v, fromSlider) { state.ex = Math.max(0, Math.min(1, v)); if (state.ex < 1 && state.labelsOn) hideLabels(); }
   function animateTo(to, dur = 1100) { state.tween = { from: state.ex, to, t0: performance.now(), dur }; }
   slider.addEventListener('input', () => { state.tween = null; setEx(slider.value / 100, true); });
-  slider.addEventListener('pointerdown', () => { state.dragging = true; });
-  addEventListener('pointerup', () => { state.dragging = false; });
+  // Deslizador de despiece controlado con eventos de puntero (ratón, táctil y lápiz): en iOS Safari el <input type=range>
+  // solo se mueve si se agarra justo el punto; aquí cualquier toque o arrastre sobre la barra fija el valor.
+  let slId = null;
+  const slFromX = x => {
+    const r = slider.getBoundingClientRect(), th = 14; // el centro del punto recorre el ancho menos su diámetro
+    const w = Math.max(1, r.width - th);
+    return Math.round(Math.max(0, Math.min(1, (x - r.left - th / 2) / w)) * 100);
+  };
+  const slSet = x => { const v = slFromX(x); if (String(v) !== slider.value || state.tween) { slider.value = v; state.tween = null; setEx(v / 100, true); } slider.style.setProperty('--p', v + '%'); };
+  slider.addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    slId = ev.pointerId; state.dragging = true;
+    try { slider.setPointerCapture(ev.pointerId); } catch (e) {}
+    slSet(ev.clientX); ev.preventDefault();
+  });
+  slider.addEventListener('pointermove', ev => { if (slId !== null && ev.pointerId === slId) { slSet(ev.clientX); ev.preventDefault(); } });
+  const slEnd = ev => { if (slId !== null && (!ev || ev.pointerId === undefined || ev.pointerId === slId)) { slId = null; state.dragging = false; } };
+  slider.addEventListener('pointerup', slEnd);
+  slider.addEventListener('pointercancel', slEnd);
+  slider.addEventListener('lostpointercapture', slEnd);
+  addEventListener('pointerup', () => { if (slId === null) state.dragging = false; });
   btn.addEventListener('click', () => { if (state.focus >= 0) unisolate(); const to = (state.tween ? state.tween.to : state.ex) > 0.5 ? 0 : 1; if (to === 0) hideLabels(); animateTo(to); });
 
   function hideLabels() { state.labelsOn = false; labelsEl.classList.remove('on'); svg.classList.remove('on'); }

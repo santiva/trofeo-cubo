@@ -35,8 +35,8 @@
 .tcx-bar{position:absolute;left:50%;bottom:clamp(20px,3vw,36px);transform:translateX(-50%);width:min(520px,calc(100% - 40px));display:flex;align-items:center;gap:22px;z-index:2}
 .tcx-btn{flex:none;background:transparent;color:var(--fg);border:1px solid var(--ln2);border-radius:999px;height:40px;min-width:118px;padding:0 20px;font:400 13px/1 inherit;font-family:inherit;cursor:pointer;transition:border-color .3s,background .3s}
 
-.tcx-sl{position:relative;flex:1;height:40px;display:flex;align-items:center}
-.tcx-sl input{width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;height:40px;cursor:pointer}
+.tcx-sl{position:relative;flex:1;height:44px;display:flex;align-items:center;touch-action:none}
+.tcx-sl input{width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;height:44px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 .tcx-sl input:focus-visible{outline:none}
 .tcx-sl input::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,#e6e6e6 var(--p,0%),var(--ln2) var(--p,0%))}
 .tcx-sl input::-moz-range-track{height:1px;background:var(--ln2)}
@@ -67,14 +67,16 @@
 .tcx-config .tcx-ph .tcx-pr{margin:14px 0 0;font-size:17px;font-weight:300;color:var(--fg);font-variant-numeric:tabular-nums}
 .tcx-config .tcx-ph .tcx-pr small{margin-left:10px;font-size:12px;color:var(--mu);font-weight:300}
 .tcx-config legend{display:block;margin:0 0 12px;padding:0;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mu);text-transform:none}
-.tcx-config .races{display:flex;flex-wrap:wrap;gap:8px}
-.tcx-config .races label{position:relative;cursor:pointer;display:block}
+.tcx-config .races{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0;margin:0 -4px}
+.tcx-config .races label{position:relative;cursor:pointer;display:block;flex:0 0 25%;max-width:25%;padding:4px}
 .tcx-config .races input{position:absolute;opacity:0;pointer-events:none}
-.tcx-config .races span{display:block;background:transparent;border:1px solid var(--ln2);border-radius:999px;padding:9px 15px;font-size:13px;line-height:1;color:var(--soft);transition:border-color .3s,color .3s,background .3s}
-
-.tcx-config .races input:checked+span{border-color:var(--fg);background:var(--fg);color:#0a0a0a}
-.tcx-config .races input:focus-visible+span{outline:1px solid #fff;outline-offset:2px}
-.tcx-config .races input:disabled+span{opacity:.35;cursor:not-allowed}
+.tcx-config .races .tcx-opt{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;margin:0;color:#6f7175;transition:color .25s}
+.tcx-config .races .tcx-ruta{display:block;width:54px;height:54px;overflow:visible}
+.tcx-config .races .tcx-ruta path{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tcx-config .races .tcx-city{display:block;border:0;background:none;padding:0;margin:0;font-size:11.5px;line-height:1.2;color:inherit;white-space:nowrap}
+.tcx-config .races input:checked+.tcx-opt{color:#fff;background:none;border:0}
+.tcx-config .races input:focus-visible+.tcx-opt{outline:1px solid #fff;outline-offset:3px;border-radius:4px}
+.tcx-config .races input:disabled+.tcx-opt{opacity:.35;cursor:not-allowed}
 .tcx-config .races span::after{content:none;display:none}
 .tcx-config .f{display:block;margin:0 0 18px}
 .tcx-config .f span{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spacing:0;text-transform:none;font-weight:400}
@@ -93,4 +95,4 @@
 .tcx-config .tcx-add:focus-visible{outline:1px solid #fff;outline-offset:3px}
 .tcx h1,.tcx h2,.tcx h3,.tcx h4{text-transform:none}
 @media (max-width:767px){.tcx-config .tcx-ph{margin-bottom:28px}}
-@media (hover:hover){.tcx-nav button:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-btn:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-config .races label:hover input:not(:checked)+span{border-color:#6a6c70;color:var(--fg)}.tcx-config .tcx-add:hover{background:#fff}}
+@media (hover:hover){.tcx-nav button:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-btn:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-config .races label:hover input:not(:checked)+.tcx-opt{color:var(--soft)}.tcx-config .tcx-add:hover{background:#fff}}
