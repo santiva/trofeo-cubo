@@ -3,7 +3,8 @@
 .tcx-in{position:relative}
 .tcx-frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,440px);height:clamp(620px,calc(100svh - 64px),920px)}
 .tcx-stage{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
-.tcx-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+.tcx-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+.tcx-c.tcx-grabbing{cursor:grabbing}
 .tcx-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .45s ease .05s}
 .tcx-lines.on{opacity:1}
 .tcx-lines line{stroke:#d0d0d0;stroke-width:.6;opacity:.38}

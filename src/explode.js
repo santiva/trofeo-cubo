@@ -236,6 +236,18 @@ function mount(host, opts = {}) {
   const AZ = parseFloat(QP.get('az') || host.dataset.tcxAz || '0.78'); // 1 = isométrica pura; <1 enseña más la cara del recorrido
   const ROLL = parseFloat(QP.get('roll') || host.dataset.tcxRoll || '0'); // grados que se inclina la cámara para que el eje del despiece sea una diagonal
   const ISO = new THREE.Vector3(1, parseFloat(QP.get('el') || '0.62'), AZ).normalize(); // 3/4 algo elevado (~25°)
+  // ---------- Rotación 360° (25/12/2026) ----------
+  // Órbita de la cámara alrededor del eje vertical: azimut libre (vuelta completa) e inclinación limitada.
+  // En reposo (orbAz = AZ0, orbEl = EL0) la dirección coincide exactamente con ISO: la vista inicial no cambia.
+  const AZ0 = Math.atan2(ISO.z, ISO.x), EL0 = Math.asin(ISO.y);
+  const EL_MIN = THREE.MathUtils.degToRad(-62), EL_MAX = THREE.MathUtils.degToRad(76); // desde abajo (gomas) hasta casi cenital (tapa grabada)
+  const orb = { az: AZ0, el: EL0, vAz: 0, vEl: 0, active: false, moved: false };
+  const orbDir = ISO.clone();
+  function orbUpdateDir() {
+    if (orb.az === AZ0 && orb.el === EL0) { orbDir.copy(ISO); return; }
+    const c = Math.cos(orb.el); orbDir.set(c * Math.cos(orb.az), Math.sin(orb.el), c * Math.sin(orb.az));
+  }
+  function orbClampEl() { if (orb.el < EL_MIN) { orb.el = EL_MIN; orb.vEl = 0; } else if (orb.el > EL_MAX) { orb.el = EL_MAX; orb.vEl = 0; } }
   camera.up.set(0, 1, 0).applyAxisAngle(ISO, -THREE.MathUtils.degToRad(ROLL));
   const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root); // el cubo de pie: Z del STEP -> arriba (+Y); Y del STEP -> -Z; cara del recorrido (+X del STEP) a la derecha, de cara a la cámara
   const engr = makeEngraver();
@@ -393,18 +405,56 @@ function mount(host, opts = {}) {
   }
   const canHover = () => state.focus < 0 && state.fT < 0.01 && state.ex > 0.6 && !state.tween;
   let drag = null;
+  // Rotación 360° con ratón, dedo o lápiz (eventos de puntero). Un toque sin arrastre sigue funcionando como antes (despiezar / aislar pieza).
+  const ORB_K = 0.011; // rad por píxel (~0,63°/px): una vuelta completa en ~570 px
+  let od = null, orbSuppressClick = false;
+  function orbCursor() { canvas.classList.toggle('tcx-grabbing', !!od && od.moved || !!drag); }
   canvas.addEventListener('pointermove', ev => {
     if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; drag.x = ev.clientX; drag.y = ev.clientY; state.userSpun = true; spinBy(dx, dy); return; }
+    if (od && ev.pointerId === od.id) {
+      const dx = ev.clientX - od.x, dy = ev.clientY - od.y;
+      od.travel += Math.hypot(dx, dy);
+      if (!od.moved && od.travel > (ev.pointerType === 'touch' ? 7 : 4)) { od.moved = true; orb.moved = true; orb.vAz = 0; orb.vEl = 0; setHover(-1); orbCursor(); }
+      if (od.moved) {
+        // el trofeo sigue al dedo: arrastrar a la derecha lo gira hacia la derecha; arrastrar hacia abajo enseña la tapa
+        const dAz = -dx * ORB_K, dEl = dy * ORB_K, now = performance.now(), dtm = Math.max(8, now - od.t) / 1000;
+        orb.az += dAz; orb.el += dEl; orbClampEl();
+        orb.vAz = orb.vAz * 0.25 + (dAz / dtm) * 0.75; orb.vEl = orb.vEl * 0.25 + (dEl / dtm) * 0.75;
+        od.x = ev.clientX; od.y = ev.clientY; od.t = now;
+        if (ev.cancelable) ev.preventDefault();
+      }
+      return;
+    }
     if (ev.pointerType === 'touch') return;
     const i = canHover() ? pick(ev) : -1; setHover(i);
   });
   canvas.addEventListener('pointerleave', () => { if (!drag) setHover(-1); });
   canvas.addEventListener('pointerdown', ev => {
-    if (state.focus >= 0) { drag = { x: ev.clientX, y: ev.clientY, moved: 0 }; canvas.setPointerCapture(ev.pointerId); return; }
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    orbSuppressClick = false;
+    if (state.focus >= 0) { drag = { x: ev.clientX, y: ev.clientY, moved: 0 }; try { canvas.setPointerCapture(ev.pointerId); } catch (e) {} orbCursor(); return; }
     drag = null; state.down = { x: ev.clientX, y: ev.clientY };
+    if (od) return; // un segundo dedo no toma el control
+    od = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, t: performance.now(), travel: 0, moved: false };
+    orb.active = true; orb.vAz = 0; orb.vEl = 0; // al tocar se frena la inercia
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
   });
+  const orbEnd = (ev, cancel) => {
+    if (!od || (ev && ev.pointerId !== undefined && ev.pointerId !== od.id)) return;
+    const wasMoved = od.moved;
+    if (wasMoved) {
+      // si el dedo se quedó quieto antes de soltar, no hay lanzamiento
+      if (cancel || performance.now() - od.t > 90) { orb.vAz = 0; orb.vEl = 0; }
+      const lim = 7; orb.vAz = Math.max(-lim, Math.min(lim, orb.vAz)); orb.vEl = Math.max(-lim, Math.min(lim, orb.vEl));
+      orbSuppressClick = true;
+    }
+    od = null; orb.active = false; orbCursor();
+  };
+  canvas.addEventListener('pointerup', ev => { if (drag) { drag = null; orbCursor(); return; } orbEnd(ev, false); });
+  canvas.addEventListener('pointercancel', ev => { if (drag) { drag = null; orbCursor(); } orbEnd(ev, true); });
+  canvas.addEventListener('lostpointercapture', ev => { orbEnd(ev, false); });
   canvas.addEventListener('pointerup', ev => {
-    if (drag) { drag = null; return; }
+    if (orbSuppressClick) { orbSuppressClick = false; return; }
     if (!state.down || Math.hypot(ev.clientX - state.down.x, ev.clientY - state.down.y) > 6) return;
     if (state.focus >= 0) return;
     if (state.ex > 0.6 && !state.tween) { const i = pick(ev); if (i >= 0) isolate(i); }
@@ -412,7 +462,7 @@ function mount(host, opts = {}) {
   });
   function setHover(i) {
     if (state.hover === i) return; state.hover = i;
-    canvas.style.cursor = i >= 0 ? 'pointer' : (state.focus >= 0 ? 'grab' : '');
+    canvas.style.cursor = i >= 0 ? 'pointer' : '';
     labelsEl.querySelectorAll('.tcx-lb').forEach((l, k) => l.classList.toggle('hl', k === i));
   }
   $('.tcx-back').addEventListener('click', () => unisolate());
@@ -598,8 +648,19 @@ function mount(host, opts = {}) {
 
     // cámara isométrica fija (sin inclinación); encuadre automático: el conjunto, montado o despiezado, siempre cabe.
     // El zoom y el centro siguen al despiece (botón o deslizador) con un suavizado corto; al aislar se ajusta a la pieza.
+    // rotación 360°: inercia con frenado suave al soltar
+    if (!orb.active) {
+      if (Math.abs(orb.vAz) > 1e-3 || Math.abs(orb.vEl) > 1e-3) {
+        orb.az += orb.vAz * dt; orb.el += orb.vEl * dt; orbClampEl();
+        const dec = Math.exp(-3.4 * dt); orb.vAz *= dec; orb.vEl *= dec;
+        if (Math.abs(orb.vAz) <= 1e-3) orb.vAz = 0; if (Math.abs(orb.vEl) <= 1e-3) orb.vEl = 0;
+      }
+    }
+    orbUpdateDir();
     root.updateMatrixWorld(true);
     if (parts.length) {
+      camera.up.set(0, 1, 0); if (ROLL) camera.up.applyAxisAngle(orbDir, -THREE.MathUtils.degToRad(ROLL));
+      camera.position.copy(orbDir).multiplyScalar(1000); camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
       const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
       const rm = root.matrixWorld; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -616,7 +677,7 @@ function mount(host, opts = {}) {
       zoom = zT;
       camera.zoom = zoom; camera.updateProjectionMatrix();
       viewTarget.copy(cr).multiplyScalar(cx).addScaledVector(cu, cy);
-      camera.position.copy(viewTarget).addScaledVector(ISO, 1000); camera.lookAt(viewTarget); camera.updateMatrixWorld();
+      camera.position.copy(viewTarget).addScaledVector(orbDir, 1000); camera.lookAt(viewTarget); camera.updateMatrixWorld();
     }
     renderer.render(scene, camera);
     if (state.labelsOn || labelsEl.classList.contains('on')) layoutLabels();
@@ -636,6 +697,8 @@ function mount(host, opts = {}) {
     requestAnimationFrame(frame);
   })();
   state.isolate = isolate; state.unisolate = unisolate; state.animateTo = animateTo;
+  state.orbit = () => ({ az: orb.az, el: orb.el, az0: AZ0, el0: EL0, vAz: orb.vAz, vEl: orb.vEl });
+  state.setOrbit = (a, e) => { orb.az = AZ0 + a; orb.el = Math.max(EL_MIN, Math.min(EL_MAX, EL0 + e)); orb.vAz = 0; orb.vEl = 0; };
   state.setX = v => { state.tween = null; setEx(v); };
   return state;
 }
