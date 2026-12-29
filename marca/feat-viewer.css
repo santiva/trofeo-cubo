@@ -1,0 +1,13 @@
+/* FEAT v2 · explode.html */
+body{background:#0A0A0A}
+.cfg{font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F2F1EE}
+.cfg h4{font:400 11px/1.4 "Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#C8C8CC}
+.cfg .races span{border:1px solid #262629;border-radius:0;color:#C8C8CC;font-family:"Space Mono",ui-monospace,monospace}
+.cfg .races input:checked+span{border-color:#F2F1EE;color:#F2F1EE}
+.cfg .f span{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.12em;color:#C8C8CC}
+.cfg .f input{border-bottom:1px solid #262629;color:#F2F1EE;font:400 17px/1.2 "Space Mono",ui-monospace,monospace;border-radius:0}
+.cfg .f input:focus{border-color:#F2F1EE}
+.cfg .note{color:#C8C8CC;font-family:"Space Mono",ui-monospace,monospace}
+body{font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.feat-mark{position:fixed;top:20px;left:24px;z-index:20;display:block}
+.feat-mark img{display:block;height:20px;width:auto}

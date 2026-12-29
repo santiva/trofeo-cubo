@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Trofeo cubo · vista despiezada</title>
+<title>FEAT · exploded view</title>
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="marca/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="marca/favicon.ico">
+<link rel="apple-touch-icon" href="marca/feat-icono-512.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca/feat-tokens.css">
+<link rel="stylesheet" href="marca/feat-viewer.css">
 <style>
 html,body{margin:0;background:#0a0a0a}
 .cfg{font-family:Inter,system-ui,sans-serif;color:#e6e6e6}
@@ -26,25 +33,26 @@ html,body{margin:0;background:#0a0a0a}
 </style>
 </head>
 <body>
+<a class="feat-mark" href="./" aria-label="FEAT"><img src="marca/feat-logo-orbe-blanco.svg" alt="FEAT" width="93" height="20"></a>
 <div data-tcx-mount style="min-height:100svh">
   <div class="cfg" data-tcx-config hidden>
-    <h4>TU MARATÓN</h4>
+    <h4>01 · MARATHON</h4>
     <div class="races">
-      <label><input type="radio" name="race" data-tcx-race data-race="TOKYO"><span>Tokio</span></label>
+      <label><input type="radio" name="race" data-tcx-race data-race="TOKYO"><span>Tokyo</span></label>
       <label><input type="radio" name="race" data-tcx-race data-race="BOSTON"><span>Boston</span></label>
-      <label><input type="radio" name="race" data-tcx-race data-race="LONDON"><span>Londres</span></label>
-      <label><input type="radio" name="race" data-tcx-race data-race="SYDNEY"><span>Sídney</span></label>
-      <label><input type="radio" name="race" data-tcx-race data-race="BERLIN" checked><span>Berlín</span></label>
+      <label><input type="radio" name="race" data-tcx-race data-race="LONDON"><span>London</span></label>
+      <label><input type="radio" name="race" data-tcx-race data-race="SYDNEY"><span>Sydney</span></label>
+      <label><input type="radio" name="race" data-tcx-race data-race="BERLIN" checked><span>Berlin</span></label>
       <label><input type="radio" name="race" data-tcx-race data-race="CHICAGO"><span>Chicago</span></label>
-      <label><input type="radio" name="race" data-tcx-race data-race="NEW YORK"><span>Nueva York</span></label>
+      <label><input type="radio" name="race" data-tcx-race data-race="NEW YORK"><span>New York</span></label>
     </div>
-    <h4>TU GRABADO</h4>
-    <label class="f"><span>NOMBRE</span><input data-tcx-name maxlength="32" placeholder="Thomas Weber"></label>
+    <h4>02 · LID ENGRAVING</h4>
+    <label class="f"><span>NAME</span><input data-tcx-name maxlength="32" placeholder="Thomas Weber"></label>
     <div class="row">
-      <label class="f"><span>TIEMPO · H:MM:SS</span><input data-tcx-time inputmode="numeric" maxlength="8" placeholder="2:58:34"></label>
-      <label class="f"><span>AÑO</span><input data-tcx-year inputmode="numeric" maxlength="4" placeholder="2026"></label>
+      <label class="f"><span>TIME · H:MM:SS</span><input data-tcx-time inputmode="numeric" maxlength="8" placeholder="2:58:34"></label>
+      <label class="f"><span>YEAR</span><input data-tcx-year inputmode="numeric" maxlength="4" placeholder="2026"></label>
     </div>
-    <p class="note">Vista previa del grabado. La compra se hace en la tienda.</p>
+    <p class="note">Engraving preview. Purchase happens in the store.</p>
   </div>
 </div>
 <script>

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   FEAT — Design Tokens (v2.0 · 29/12/2026)
+   Sistema industrial de retícula fina (1px), precisión técnica y modo oscuro (Orbe)
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial */
+  --feat-red: #FF2B0A;
+  --feat-offwhite: #F2F1EE;
+  --feat-black: #0A0A0A;
+  --feat-pure-black: #000000;
+  --feat-gray: #6E6D6A;
+  --feat-silver: #C8C8CC;
+  --feat-white: #FFFFFF;
+
+  /* Superficies y divisores de retícula (1px hairline, sin sombras) */
+  --feat-dark-surface: #141416;
+  --feat-dark-border: #262629;
+  --feat-light-border: #D4D2CC;
+  --feat-grid-line: 1px solid var(--feat-light-border);
+  --feat-shadow-none: none;
+
+  /* Semántica por defecto (modo claro FEAT — acento quirúrgico) */
+  --feat-bg: var(--feat-offwhite);
+  --feat-fg: var(--feat-black);
+  --feat-fg-muted: var(--feat-gray);
+  --feat-accent: var(--feat-red);
+  --feat-border: var(--feat-light-border);
+  --feat-border-subtle: var(--feat-light-border);
+
+  /* Tipografía */
+  --feat-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --feat-font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica contenida (estilo manual técnico) */
+  --feat-text-2xs: 0.625rem;   /* 10px · cotas, índices, callouts */
+  --feat-text-xs: 0.6875rem;   /* 11px · metadatos, referencias */
+  --feat-text-sm: 0.75rem;     /* 12px · etiquetas técnicas, tablas */
+  --feat-text-base: 0.875rem;  /* 14px · cuerpo sobrio de lectura */
+  --feat-text-lg: 1.125rem;    /* 18px · subtítulos */
+  --feat-text-xl: 1.5rem;      /* 24px · encabezados de sección */
+  --feat-text-2xl: 2.25rem;    /* 36px · titulares display contenidos */
+
+  /* Tracking */
+  --feat-tracking-tight: -0.02em;
+  --feat-tracking-normal: 0em;
+  --feat-tracking-label: 0.12em;
+  --feat-tracking-wide: 0.2em;
+
+  /* Retícula y medidas (módulo base 8px) */
+  --feat-grid-unit: 8px;
+  --feat-grid-cols-desktop: 12;
+  --feat-grid-cols-mobile: 4;
+  --feat-space-1: 4px;
+  --feat-space-2: 8px;
+  --feat-space-3: 12px;
+  --feat-space-4: 16px;
+  --feat-space-6: 24px;
+  --feat-space-8: 32px;
+  --feat-space-12: 48px;
+  --feat-space-16: 64px;
+
+  /* Radios (0px en arquitectura y retícula; pill solo en CTA / morph de carrito) */
+  --feat-radius-none: 0px;
+  --feat-radius-xs: 2px;
+  --feat-radius-sm: 4px;
+  --feat-radius-md: 8px;
+  --feat-radius-pill: 999px;
+
+  /* Grosor de líneas e iconografía de línea fina */
+  --feat-rule-thin: 1px;
+  --feat-rule-brand: 1.5px;
+  --feat-icon-size: 24px;
+  --feat-icon-stroke: 1.25px;
+
+  /* Movimiento — muelles amortiguados físicos (parámetros JS + fallback CSS) */
+  --feat-spring-ui-stiffness: 240;
+  --feat-spring-ui-damping: 23;
+  --feat-ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --feat-duration-ui: 280ms;
+
+  --feat-spring-morph-stiffness: 210;
+  --feat-spring-morph-damping: 22;
+  --feat-ease-morph: cubic-bezier(0.25, 1, 0.5, 1);
+  --feat-duration-morph: 360ms;
+
+  --feat-spring-check-stiffness: 280;
+  --feat-spring-check-damping: 17;
+  --feat-spring-check-delay: 160ms;
+  --feat-ease-check: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --feat-duration-check: 420ms;
+}
+
+/* Variante oscura (visor 3D Shopify y plataforma interna Orbe) */
+[data-theme="dark"],
+.feat-dark {
+  --feat-bg: var(--feat-black);
+  --feat-fg: var(--feat-offwhite);
+  --feat-fg-muted: var(--feat-silver);
+  --feat-accent: var(--feat-red);
+  --feat-border: var(--feat-dark-border);
+  --feat-border-subtle: var(--feat-dark-border);
+  --feat-grid-line: 1px solid var(--feat-dark-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feat-duration-ui: 0ms;
+    --feat-duration-morph: 0ms;
+    --feat-duration-check: 0ms;
+    --feat-spring-check-delay: 0ms;
+  }
+}

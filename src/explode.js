@@ -10,43 +10,43 @@ const SCRIPT_BASE = (() => { try { return new URL('.', document.currentScript.sr
 
 // ---------- Piezas (de los STEP V07 y los planos; lo que no tiene dato: «Sin definir») ----------
 // Orden estructural: 01 tapa … 09 gomas. off = desplazamiento (mm) a lo largo del eje del despiece al 100 %.
-const SD = 'Sin definir';
+const SD = 'Not defined';
 const PIEZAS = [
-  { id: 'TAPA', nombre: 'Tapa', sub: 'Tapa superior grabada', spec: '95,9 × 95,9 × 3 mm',
-    overview: 'Lleva tu nombre, maratón, año y tiempo.',
-    specs: [['Medidas', '95,9 × 95,9 × 3 mm'], ['Material', 'Aluminio 6061 · CNC'], ['Grabado', '0,5 mm · letra ≈4 mm']],
+  { id: 'TAPA', nombre: 'Lid', sub: 'Engraved top lid', spec: '95,9 × 95,9 × 3 mm',
+    overview: 'Carries your name, marathon, year and time.',
+    specs: [['Dimensions', '95,9 × 95,9 × 3 mm'], ['Material', 'Aluminium 6061 · CNC'], ['Engraving', '0.5 mm · letter ≈4 mm']],
     proc: 'tapa', rot: 90, at: [50, 50, 97], off: 228, mat: 'alu' },
-  { id: 'CUERPO', nombre: 'Cuerpo', sub: 'Cubo hueco', spec: 'Aluminio 6061',
-    overview: '100 × 100 × 100 mm. Recorrido delante, MAJOR SERIES detrás.',
-    specs: [['Medidas', '100 × 100 × 100 mm'], ['Cara frontal', 'Recorrido'], ['Cara trasera', 'MAJOR SERIES']],
+  { id: 'CUERPO', nombre: 'Body', sub: 'Hollow cube', spec: 'Aluminium 6061',
+    overview: '100 × 100 × 100 mm. Route on the front, MAJOR SERIES on the back.',
+    specs: [['Dimensions', '100 × 100 × 100 mm'], ['Front face', 'Route'], ['Back face', 'MAJOR SERIES']],
     file: 'cuerpo', rot: 0, at: [50, 50, 0], off: 186, mat: 'alu' },
-  { id: 'MEDALLA', nombre: 'Medalla', sub: 'No incluida', spec: 'la tuya',
-    overview: 'La tuya. No incluida.',
-    specs: [['Incluida', 'No, es la tuya'], ['Medida máx.', SD], ['Hueco de la U', '5,4 mm']],
+  { id: 'MEDALLA', nombre: 'Medal', sub: 'Not included', spec: 'yours',
+    overview: 'Yours. Not included.',
+    specs: [['Included', 'No, it is yours'], ['Max. size', SD], ['U-piece slot', '5,4 mm']],
     proc: 'medalla', rot: 0, at: [50, 50, 15], off: 78, mat: 'alu' },
-  { id: 'TORNILLO', nombre: 'Tornillo', sub: 'Prisionero de punta plana', spec: 'agujero Ø6,35 mm',
-    overview: 'Fija la medalla a la pieza U.',
-    specs: [['Agujero', 'Ø6,35 mm (plano)'], ['Punta', 'Plana'], ['Métrica / largo', SD]],
+  { id: 'TORNILLO', nombre: 'Screw', sub: 'Flat-point set screw', spec: 'Ø6.35 mm hole',
+    overview: 'Fixes the medal to the U-piece.',
+    specs: [['Hole', 'Ø6.35 mm (drawing)'], ['Point', 'Flat'], ['Thread / length', SD]],
     proc: 'tornillo', rot: 0, at: [50, 50, 20], off: 62, mat: 'acero' },
-  { id: 'IMAN_U', nombre: 'Imán de la U', sub: 'Imán dentro del canal de la U', spec: SD,
-    overview: 'Une la pieza U a la base.',
-    specs: [['Medidas', SD], ['Tipo', SD], ['Fuerza', SD]],
+  { id: 'IMAN_U', nombre: 'U-piece magnet', sub: 'Magnet inside the U-piece channel', spec: SD,
+    overview: 'Joins the U-piece to the base.',
+    specs: [['Dimensions', SD], ['Type', SD], ['Strength', SD]],
     proc: 'imanU', rot: 90, at: [50, 50, 12], off: 55, mat: 'acero' },
-  { id: 'U', nombre: 'Pieza U', sub: 'Soporte de la medalla', spec: '30 × 7,4 × 14 mm',
-    overview: 'Sostiene la medalla de pie.',
-    specs: [['Medidas', '30 × 7,4 × 14 mm'], ['Acabado', 'Negro mate'], ['Material', SD]],
+  { id: 'U', nombre: 'U-piece', sub: 'Medal holder', spec: '30 × 7,4 × 14 mm',
+    overview: 'Holds the medal upright.',
+    specs: [['Dimensions', '30 × 7,4 × 14 mm'], ['Finish', 'Matte black'], ['Material', SD]],
     file: 'pieza-u', dedup: true, rot: 90, at: [50, 50, 11], off: 36, mat: 'negro' },
-  { id: 'BASE', nombre: 'Base', sub: 'Base negra · cara lisa arriba', spec: '93,7 × 93,7 × 15,1 mm',
-    overview: 'Cierra el cubo por abajo.',
-    specs: [['Medidas', '93,7 × 93,7 × 15,1 mm'], ['Acabado', 'Negro mate'], ['Material', SD]],
+  { id: 'BASE', nombre: 'Base', sub: 'Black base · smooth top face', spec: '93,7 × 93,7 × 15,1 mm',
+    overview: 'Closes the cube at the bottom.',
+    specs: [['Dimensions', '93,7 × 93,7 × 15,1 mm'], ['Finish', 'Matte black'], ['Material', SD]],
     file: 'base', rot: 90, at: [50, 50, -4.1], off: 22, mat: 'negro' },
-  { id: 'IMAN_BASE', nombre: 'Imán de la base', sub: 'En la ranura central de la base', spec: 'ranura 30,4 × 5,4 × 13',
-    overview: 'Atrae al imán de la U.',
-    specs: [['Ranura', '30,4 × 5,4 × 13 mm'], ['Imán', SD], ['Fuerza', SD]],
+  { id: 'IMAN_BASE', nombre: 'Base magnet', sub: 'In the central slot of the base', spec: 'slot 30.4 × 5.4 × 13',
+    overview: 'Attracts the U-piece magnet.',
+    specs: [['Slot', '30,4 × 5,4 × 13 mm'], ['Magnet', SD], ['Strength', SD]],
     proc: 'imanBase', rot: 90, at: [50, 50, -4.0], off: 2, mat: 'acero' },
-  { id: 'GOMAS', nombre: 'Gomas', sub: '4 gomas antideslizantes', spec: '4 × Ø17 mm',
-    overview: 'Cuatro apoyos antideslizantes.',
-    specs: [['Alojamiento', '4 × Ø17 mm'], ['Grosor', SD], ['Material', SD]],
+  { id: 'GOMAS', nombre: 'Feet', sub: '4 anti-slip feet', spec: '4 × Ø17 mm',
+    overview: 'Four anti-slip supports.',
+    specs: [['Recess', '4 × Ø17 mm'], ['Thickness', SD], ['Material', SD]],
     proc: 'gomas', rot: 0, at: [50, 50, -5.1], off: 0, mat: 'goma' },
 ];
 const CENTRO = new THREE.Vector3(50, 50, 50);
@@ -183,22 +183,22 @@ function mount(host, opts = {}) {
   wrap.innerHTML = `
   <div class="tcx-frame">
     <div class="tcx-stage">
-      <canvas class="tcx-c" aria-label="Vista despiezada del Trofeo Cubo"></canvas>
+      <canvas class="tcx-c" aria-label="Exploded view of the cube"></canvas>
       <svg class="tcx-lines" aria-hidden="true"></svg>
       <div class="tcx-labels"></div>
-      <div class="tcx-load">Cargando</div>
+      <div class="tcx-load">Loading</div>
       <div class="tcx-part" hidden>
         <p class="tcx-pt"><span class="tcx-pn"></span><b class="tcx-pname"></b></p>
         <p class="tcx-pov"></p>
         <div class="tcx-nav">
-          <button type="button" class="tcx-prev" aria-label="Pieza anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-          <button type="button" class="tcx-next" aria-label="Pieza siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-          <button type="button" class="tcx-back">Volver</button>
+          <button type="button" class="tcx-prev" aria-label="Previous part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" class="tcx-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          <button type="button" class="tcx-back">Back</button>
         </div>
       </div>
       <div class="tcx-bar">
-        <button type="button" class="tcx-btn"><span>Despiezar</span></button>
-        <div class="tcx-sl"><input type="range" min="0" max="100" step="1" value="0" aria-label="Despiece"></div>
+        <button type="button" class="tcx-btn"><span>Explode</span></button>
+        <div class="tcx-sl"><input type="range" min="0" max="100" step="1" value="0" aria-label="Explode"></div>
       </div>
     </div>
     <aside class="tcx-panel"><div class="tcx-slot"></div></aside>
@@ -594,7 +594,7 @@ function mount(host, opts = {}) {
     const e = state.ex;
     slider.value = Math.round(e * 100); slider.style.setProperty('--p', (e * 100) + '%');
     const target = state.tween ? state.tween.to : e;
-    btnTxt.textContent = target > 0.5 ? 'Montar' : 'Despiezar';
+    btnTxt.textContent = target > 0.5 ? 'Assemble' : 'Explode';
     btn.classList.toggle('on', target > 0.5);
     // etiquetas: aparecen al 100 % y se van en cuanto empieza el montaje
     const want = e >= 0.999 && !state.tween && state.focus < 0 && state.fT < 0.02 && !state.dragging;
@@ -688,7 +688,7 @@ function mount(host, opts = {}) {
 
   (async () => {
     resize();
-    try { await load(); } catch (err) { console.error(err); noGL('No se han podido cargar las piezas.'); return; }
+    try { await load(); } catch (err) { console.error(err); noGL('Could not load the parts.'); return; }
     updEngraving();
     host.classList.add('tcx-ready'); state.ready = true;
     const q = new URLSearchParams(location.search);

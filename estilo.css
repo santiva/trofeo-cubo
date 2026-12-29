@@ -115,3 +115,14 @@ html.embed .hero,html.embed .corner.tl,html.embed #panelAssembly .eyebrow,html.e
 html.embed .spot{background:radial-gradient(ellipse 70% 60% at 50% 40%,#151922 0%,#07080b 50%,#000 80%)}
 html.embed .panel{padding-top:22px}
 @media (max-width:760px){html.embed{--sheet-peek:96px}html.embed .panel{padding-top:4px}}
+
+/* FEAT v2 · visor técnico index.html. Modo oscuro conservado. */
+:root{--bg:#0A0A0A;--fg:#F2F1EE}
+html,body{font-family:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:400}
+.feat-logo{display:block;height:24px;width:auto}
+h1 .feat-logo,h1{font-family:"Space Grotesk","Space Mono",sans-serif}
+#right{border-left:1px solid #262629}
+#btnExplode,.ghost{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
+.pn button{border-radius:999px}
+button,input,.panel,.specs3>div{box-shadow:none}
+@media (max-width:767px){#right{border-radius:0}}

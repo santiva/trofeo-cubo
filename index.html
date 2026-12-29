@@ -1,12 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>Trofeo cubo · visor 3D</title>
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="FEAT · 3D viewer. Aluminium cube for your marathon medal.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="marca/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="marca/favicon.ico">
+<link rel="apple-touch-icon" href="marca/feat-icono-512.png">
+
+<title>FEAT · 3D viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca/feat-tokens.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -15,54 +23,54 @@
     <div id="stage">
       <div class="spot"></div>
       <div class="grid"></div>
-      <div class="hero"><h2>trofeo cubo.</h2></div>
+      <div class="hero"><img class="feat-logo" src="marca/feat-logo-orbe-blanco.svg" alt="FEAT" width="111" height="24"></div>
       <canvas id="c"></canvas>
       <svg id="leaders"></svg>
       <div id="labels"></div>
-      <div class="corner tl"><span id="figLabel">fig. 00 montaje</span><span class="mute">vista isométrica · mm</span></div>
-      <div class="corner bl mute" id="hint">toca una pieza · arrastra para girar</div>
-      <div id="loading">cargando modelos…</div>
+      <div class="corner tl"><span id="figLabel">fig. 00 assembly</span><span class="mute">isometric view · mm</span></div>
+      <div class="corner bl mute" id="hint">tap a part · drag to rotate</div>
+      <div id="loading">loading models…</div>
     </div>
     <div id="controls">
-      <button id="btnExplode">despiezar</button>
+      <button id="btnExplode">explode</button>
       <div class="sl">
-        <div class="sl-l"><span>montado</span><span>despiezado</span></div>
+        <div class="sl-l"><span>assembled</span><span>exploded</span></div>
         <input id="slider" type="range" min="0" max="100" value="0">
         <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div id="counter">000%</div>
-      <button id="btnModo" class="ghost">dibujo lineal</button>
+      <button id="btnModo" class="ghost">line drawing</button>
     </div>
   </section>
 
   <aside id="right">
-    <button id="sheetHandle" aria-label="Mostrar u ocultar el panel"><i></i><span id="sheetTxt">piezas</span></button>
+    <button id="sheetHandle" aria-label="Show or hide the panel"><i></i><span id="sheetTxt">parts</span></button>
     <div id="panels">
     <div id="panelAssembly" class="panel on">
-      <div class="eyebrow">visor 3D</div>
+      <div class="eyebrow">3D viewer</div>
       <div class="head">
         <div>
-          <h1>trofeo cubo.</h1>
-          <div class="sub">aluminio, imanes y la medalla dentro</div>
+          <h1><img class="feat-logo" src="marca/feat-logo-orbe-blanco.svg" alt="FEAT" width="111" height="24"></h1>
+          <div class="sub">aluminium, magnets and the medal inside</div>
         </div>
-        <div class="big">09<span>piezas</span></div>
+        <div class="big">09<span>parts</span></div>
       </div>
-      <h3>resumen</h3>
-      <p>Cubo de aluminio de 100 mm que guarda la medalla finisher de un maratón. La base negra lleva 4 gomas debajo y un imán en su ranura; encima va la pieza U con otro imán, de modo que la medalla se pone y se quita solo con los imanes. Un tornillo de punta plana la aprieta contra la pared delantera de la U. Cuerpo y tapa en aluminio 6061 CNC anodizado plata; base y U en negro mate. Medidas de los planos; lo que no tiene dato pone «Sin definir».</p>
-      <h3>piezas</h3>
+      <h3>overview</h3>
+      <p>A 100 mm aluminium cube that holds a marathon finisher medal. The black base has 4 feet underneath and a magnet in its slot; the U-piece sits on top with another magnet, so the medal goes in and out using only the magnets. A flat-point screw presses it against the front wall of the U-piece. Body and lid in silver anodised CNC aluminium 6061; base and U-piece in matte black. Dimensions from the drawings; anything without data reads «Not defined».</p>
+      <h3>parts</h3>
       <ul id="parts"></ul>
       <div class="specs3">
-        <div><div class="k">medida</div><div class="v">100 × 100 × 100 mm</div></div>
-        <div><div class="k">material</div><div class="v">Aluminio 6061 anodizado</div></div>
-        <div><div class="k">versiones</div><div class="v">7, una por cada major</div></div>
-        <div><div class="k">precio</div><div class="v">Sin definir</div></div>
+        <div><div class="k">size</div><div class="v">100 × 100 × 100 mm</div></div>
+        <div><div class="k">material</div><div class="v">Anodised aluminium 6061</div></div>
+        <div><div class="k">versions</div><div class="v">7, one per major</div></div>
+        <div><div class="k">price</div><div class="v">Not defined</div></div>
       </div>
     </div>
 
     <div id="panelPart" class="panel">
       <div class="nav">
-        <button id="btnBack">← volver</button>
-        <div class="pn"><button id="btnPrev" aria-label="Anterior">←</button><span id="pCount">01 / 09</span><button id="btnNext" aria-label="Siguiente">→</button></div>
+        <button id="btnBack">← back</button>
+        <div class="pn"><button id="btnPrev" aria-label="Previous">←</button><span id="pCount">01 / 09</span><button id="btnNext" aria-label="Next">→</button></div>
       </div>
       <div class="eyebrow" id="pFig">fig. 01</div>
       <div class="head">
@@ -72,12 +80,12 @@
         </div>
         <div class="big" id="pNum">01</div>
       </div>
-      <h3>resumen</h3>
+      <h3>overview</h3>
       <p id="pOverview"></p>
       <p class="fuente" id="pFuente"></p>
-      <h3>especificaciones</h3>
+      <h3>specifications</h3>
       <div class="specs3" id="pSpecs"></div>
-      <div class="keys mute">← → cambiar pieza · esc volver</div>
+      <div class="keys mute">← → change part · esc back</div>
     </div>
     </div>
   </aside>

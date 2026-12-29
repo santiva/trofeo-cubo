@@ -97,3 +97,25 @@
 .tcx h1,.tcx h2,.tcx h3,.tcx h4{text-transform:none}
 @media (max-width:767px){.tcx-config .tcx-ph{margin-bottom:28px}}
 @media (hover:hover){.tcx-nav button:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-btn:hover{border-color:#6a6c70;background:rgba(255,255,255,.03)}.tcx-config .races label:hover input:not(:checked)+.tcx-opt{color:var(--soft)}.tcx-config .tcx-add:hover{background:#fff}}
+
+/* FEAT v2 · identidad (29/12/2026). Zona 3D en modo oscuro. Retícula de 1 px, sin sombras, radio 0 (999px solo botones). El grabado de la tapa (canvas) conserva JetBrains Mono. */
+.tcx{--mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:#0A0A0A;--ln:#262629;--ln2:#262629;--fg:#F2F1EE;--soft:#C8C8CC;--mu:#C8C8CC;--dim:#8A8A8E;font-family:var(--mono);font-weight:400}
+.tcx *{box-shadow:none}
+.tcx-panel{border-left:1px solid var(--ln)}
+.tcx-config .tcx-ph h2{font-family:"Space Grotesk","Space Mono",sans-serif;font-weight:500;letter-spacing:-.02em}
+.tcx-config .tcx-ph .tcx-pr,.tcx-config .tcx-ph .tcx-pr small{font-family:var(--mono);font-weight:400}
+.tcx-config legend,.tcx-config .f span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tcx-config .races .tcx-city{font-family:var(--mono)}
+.tcx-config .races input:checked+.tcx-opt{color:#F2F1EE}
+.tcx-config .races input:focus-visible+.tcx-opt{border-radius:0}
+.tcx-config .f input{font-family:var(--mono);font-weight:400}
+.tcx-config .f input:focus{border-color:#F2F1EE}
+.tcx-config .f input.bad{border-color:#FF2B0A}
+.tcx-config .err{color:#FF2B0A}
+.tcx-config .tcx-add{font:700 14px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
+.tcx-btn,.tcx-nav button{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
+.tcx-lb,.tcx-lb b,.tcx-pn,.tcx-pt b{font-family:var(--mono)}
+.tcx-load{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tcx-sl input::-webkit-slider-thumb{box-shadow:none}
+.tcx-sl input:hover::-webkit-slider-thumb,.tcx-sl input:focus-visible::-webkit-slider-thumb{box-shadow:none}
+@media (max-width:767px){.tcx-panel{border-left:0;border-top:1px solid var(--ln)}}

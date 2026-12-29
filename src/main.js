@@ -7,60 +7,60 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // ---------- Datos (todos de los correos con Easoon y de los STEP V07) ----------
 const FUENTE_MED = 'https://www.ebay.at/itm/206589655833';
 const PIEZAS = [
-  { id: 'PATAS', nombre: 'Gomas antideslizantes', archivo: 'sin CAD · alojamientos de BASE V07',
-    subtitulo: '4 gomas redondas en la cara inferior de la base',
+  { id: 'PATAS', nombre: 'Anti-slip feet', archivo: 'sin CAD · alojamientos de BASE V07',
+    subtitulo: '4 round feet on the underside of the base',
     spec: '4 × Ø17 mm · goma',
-    overview: 'Cuatro gomas redondas, una en cada círculo rebajado de la cara inferior de la base, para que el trofeo no patine. El diámetro sale de los alojamientos del plano (Ø17 mm, 0,2 mm de fondo). El grosor real de la goma no está definido: aquí se dibujan con 1,2 mm (asoman 1 mm).',
-    specs: [['Dimensiones', 'Ø17 mm (alojamiento) · grosor Sin definir'], ['Material', 'Goma · Sin definir'], ['Color', 'Sin definir (dibujada gris oscuro)']],
+    overview: 'Four round feet, one in each recessed circle on the underside of the base, so the cube does not slip. The diameter comes from the recesses in the drawing (Ø17 mm, 0.2 mm deep). The real thickness of the rubber is not defined: here they are drawn 1.2 mm thick (1 mm protrudes).',
+    specs: [['Dimensions', 'Ø17 mm (recess) · thickness not defined'], ['Material', 'Rubber · not defined'], ['Colour', 'Not defined (drawn dark grey)']],
     rot: 0, at: [50, 50, -5.1], explode: -95, synthetic: 'patas' },
-  { id: 'IMAN_BASE', nombre: 'Imán de la base', archivo: 'sin CAD · ranura de BASE V07',
-    subtitulo: 'Imán alojado en la ranura central de la base',
-    spec: 'Ranura 30,4 × 5,4 × 13 mm',
-    overview: 'Imán metido en la ranura central de la base, que se abre por la cara inferior. Atrae al imán de la pieza U a través de los 2,1 mm de material que quedan por encima de la ranura, así la medalla se pone y se quita sin herramientas. Se dibuja llenando la ranura; las medidas reales del imán no están definidas.',
-    specs: [['Alojamiento', '30,4 × 5,4 × 13 mm (plano)'], ['Imán', 'Medidas Sin definir'], ['Tipo / fuerza', 'Sin definir']],
+  { id: 'IMAN_BASE', nombre: 'Base magnet', archivo: 'sin CAD · ranura de BASE V07',
+    subtitulo: 'Magnet seated in the central slot of the base',
+    spec: 'Slot 30.4 × 5.4 × 13 mm',
+    overview: 'Magnet set in the central slot of the base, which opens on the underside. It attracts the U-piece magnet through the 2.1 mm of material above the slot, so the medal goes in and out without tools. It is drawn filling the slot; the real magnet dimensions are not defined.',
+    specs: [['Recess', '30.4 × 5.4 × 13 mm (drawing)'], ['Magnet', 'Dimensions not defined'], ['Type / strength', 'Not defined']],
     rot: 90, at: [50, 50, -4.0], explode: -60, synthetic: 'imanBase' },
   { id: 'BASE_V07_IMANES', nombre: 'Base', archivo: 'BASE V07_IMANES.step',
-    subtitulo: 'Base negra · cara lisa arriba',
-    spec: 'Negro mate · imanes',
-    overview: 'Cierra el cubo por abajo. La cara lisa va arriba, con «Verified official finish time» grabado a 0,5 mm; la cara con los 4 círculos y la ranura del imán va abajo. El ala de 93,7 mm entra 11 mm en el cuerpo, hasta el escalón interior, y la meseta de 84 mm asoma 4,1 mm por debajo del cuerpo (no queda enrasada).',
-    specs: [['Dimensiones', '93,7 × 93,7 × 15,1 mm'], ['Acabado', 'Negro mate'], ['Material', 'Sin definir']],
+    subtitulo: 'Black base · smooth top face',
+    spec: 'Matte black · magnets',
+    overview: 'Closes the cube at the bottom. The smooth face goes on top, engraved 0.5 mm with «Verified official finish time»; the face with the 4 circles and the magnet slot goes underneath. The 93.7 mm flange enters 11 mm into the body, up to the inner step, and the 84 mm plateau protrudes 4.1 mm below the body (it is not flush).',
+    specs: [['Dimensions', '93,7 × 93,7 × 15,1 mm'], ['Finish', 'Matte black'], ['Material', 'Not defined']],
     rot: 90, at: [50, 50, -4.1], explode: -30 },
-  { id: 'U_V07', nombre: 'Pieza U', archivo: 'U_V07.step',
-    subtitulo: 'Soporte de la medalla · «MAJOR SERIES»',
-    spec: 'Negro mate',
-    overview: 'Canal en U que va sobre la cara lisa de la base. Dentro lleva un imán y recoge la medalla. Las paredes miden 1 mm y el hueco, 5,4 mm. La pared trasera tiene un agujero pasante de Ø6,35 mm para el tornillo que aprieta la medalla contra la pared delantera, donde va grabado «MAJOR SERIES».',
-    specs: [['Dimensiones', '30 × 7,4 × 14 mm'], ['Acabado', 'Negro mate'], ['Material', 'Sin definir']],
+  { id: 'U_V07', nombre: 'U-piece', archivo: 'U_V07.step',
+    subtitulo: 'Medal holder · «MAJOR SERIES»',
+    spec: 'Matte black',
+    overview: 'U-shaped channel that sits on the smooth face of the base. It holds a magnet inside and receives the medal. The walls are 1 mm thick and the gap is 5.4 mm. The back wall has a Ø6.35 mm through hole for the screw that presses the medal against the front wall, where «MAJOR SERIES» is engraved.',
+    specs: [['Dimensions', '30 × 7,4 × 14 mm'], ['Finish', 'Matte black'], ['Material', 'Not defined']],
     rot: 90, at: [50, 50, 11.0], explode: 0 },
-  { id: 'IMAN_U', nombre: 'Imán de la U', archivo: 'sin CAD',
-    subtitulo: 'Imán dentro del canal de la U',
-    spec: 'Medidas Sin definir',
-    overview: 'Imán que va en el interior de la U y se atrae con el de la base. El plano de la U no tiene un alojamiento para él (el fondo es macizo, de 1 mm), así que aquí se dibuja como una pletina de 3 mm apoyada en el fondo del canal. Medidas y posición reales Sin definir.',
-    specs: [['Hueco del canal', '30 × 5,4 mm, abierto por los extremos (plano)'], ['Imán', 'Medidas Sin definir (dibujado 28 × 5,2 × 3)'], ['Tipo / fuerza', 'Sin definir']],
+  { id: 'IMAN_U', nombre: 'U-piece magnet', archivo: 'sin CAD',
+    subtitulo: 'Magnet inside the U-piece channel',
+    spec: 'Dimensions not defined',
+    overview: 'Magnet inside the U-piece that attracts the base magnet. The U-piece drawing has no recess for it (the bottom is solid, 1 mm), so here it is drawn as a 3 mm plate resting on the bottom of the channel. Real dimensions and position not defined.',
+    specs: [['Channel gap', '30 × 5.4 mm, open at the ends (drawing)'], ['Magnet', 'Dimensions not defined (drawn 28 × 5.2 × 3)'], ['Type / strength', 'Not defined']],
     rot: 90, at: [50, 50, 12.0], explode: 22, synthetic: 'imanU' },
-  { id: 'TORNILLO', nombre: 'Tornillo prisionero', archivo: 'sin CAD · agujero de U V07',
-    subtitulo: 'Punta plana · aprieta la medalla',
-    spec: 'Ø6,35 mm (agujero)',
-    overview: 'Tornillo de punta plana que entra por el agujero de la pared trasera de la U y empuja la medalla contra la pared delantera. El agujero del plano mide Ø6,35 mm (1/4"), así que el tornillo se dibuja con Ø6 mm y 6 mm de largo. La métrica, la rosca y el largo reales no están definidos.',
-    specs: [['Agujero', 'Ø6,35 mm, centrado a 9 mm del fondo (plano)'], ['Tipo', 'Prisionero punta plana'], ['Métrica / largo', 'Sin definir']],
+  { id: 'TORNILLO', nombre: 'Set screw', archivo: 'sin CAD · agujero de U V07',
+    subtitulo: 'Flat point · presses the medal',
+    spec: 'Ø6.35 mm (hole)',
+    overview: 'Flat-point screw that enters through the hole in the back wall of the U-piece and pushes the medal against the front wall. The hole in the drawing is Ø6.35 mm (1/4"), so the screw is drawn Ø6 mm and 6 mm long. The real thread size and length are not defined.',
+    specs: [['Hole', 'Ø6.35 mm, centred 9 mm from the bottom (drawing)'], ['Type', 'Flat-point set screw'], ['Thread / length', 'Not defined']],
     rot: 0, at: [50, 50, 20.0], explode: 0, explodeX: -28, synthetic: 'tornillo' },
-  { id: 'MEDALLA', nombre: 'Medalla', archivo: 'sin CAD · BMW Berlin Marathon 2026',
-    subtitulo: 'Medalla finisher de un World Marathon Major',
-    spec: 'Ø80 mm · Berlín 2026',
-    overview: 'Aquí se guarda la medalla finisher. Como ejemplo se muestra la del BMW Berlin Marathon 2026: Ø80 mm y 140 g (fuente abajo). El grosor, unos 4 mm, es aproximado. La forma está simplificada a un disco con la ranura de la cinta arriba, y el color es solo ilustrativo. Cabe en el hueco de 5,4 mm de la U y deja 2 mm hasta la tapa.',
+  { id: 'MEDALLA', nombre: 'Medal', archivo: 'sin CAD · BMW Berlin Marathon 2026',
+    subtitulo: 'Finisher medal from a World Marathon Major',
+    spec: 'Ø80 mm · Berlin 2026',
+    overview: 'This is where the finisher medal is kept. The BMW Berlin Marathon 2026 medal is shown as an example: Ø80 mm and 140 g (source below). The thickness, about 4 mm, is approximate. The shape is simplified to a disc with the ribbon slot on top, and the colour is illustrative only. It fits in the 5.4 mm gap of the U-piece and leaves 2 mm to the lid.',
     fuente: FUENTE_MED,
-    specs: [['Diámetro', '80 mm (fuente)'], ['Grosor', '≈4 mm (aprox., por peso)'], ['Peso', '140 g (fuente)']],
+    specs: [['Diameter', '80 mm (source)'], ['Thickness', '≈4 mm (approx., from weight)'], ['Weight', '140 g (source)']],
     rot: 0, at: [50, 50, 15.0], explode: 30, synthetic: 'medalla' },
-  { id: 'CUERPO_V07_IMANES', nombre: 'Cuerpo', archivo: 'CUERPO V07_IMANES.step',
-    subtitulo: 'Cubo hueco con el recorrido grabado',
-    spec: 'Aluminio 6061 anodizado',
-    overview: 'Cubo de 100 mm, hueco por arriba y por abajo, que tapa la medalla. Mecanizado en CNC y anodizado en plata. En una cara lleva grabado el recorrido del maratón a 0,5 mm (en el ejemplo, Berlín).',
-    specs: [['Dimensiones', '100 × 100 × 100 mm'], ['Material', 'Aluminio 6061 · CNC'], ['Acabado', 'Anodizado plata · grabado 0,5 mm']],
+  { id: 'CUERPO_V07_IMANES', nombre: 'Body', archivo: 'CUERPO V07_IMANES.step',
+    subtitulo: 'Hollow cube with the engraved route',
+    spec: 'Anodised aluminium 6061',
+    overview: 'A 100 mm cube, open at the top and bottom, that covers the medal. CNC machined and anodised silver. One face carries the marathon route engraved 0.5 mm deep (Berlin in the example).',
+    specs: [['Dimensions', '100 × 100 × 100 mm'], ['Material', 'Aluminium 6061 · CNC'], ['Finish', 'Silver anodised · 0.5 mm engraving']],
     rot: 0, at: [50, 50, 0], explode: 140 },
-  { id: 'TAPA_V07_BORDES', nombre: 'Tapa', archivo: 'TAPA_V07_BORDES.step',
-    subtitulo: 'Tapa superior con nombre, ciudad y tiempo',
-    spec: 'Aluminio 6061, grabado 0,5 mm',
-    overview: 'Encaja en el rebaje superior del cuerpo. Lleva grabados a 0,5 mm el nombre, la ciudad y el tiempo (en el ejemplo, «Thomas Weber · BERLIN 2026 · 2:58:34»). Mismo anodizado que el cuerpo.',
-    specs: [['Dimensiones', '95,9 × 95,9 × 3 mm'], ['Material', 'Aluminio 6061 · CNC'], ['Acabado', 'Anodizado plata · grabado 0,5 mm']],
+  { id: 'TAPA_V07_BORDES', nombre: 'Lid', archivo: 'TAPA_V07_BORDES.step',
+    subtitulo: 'Top lid with name, city and time',
+    spec: 'Aluminium 6061, 0.5 mm engraving',
+    overview: 'Fits into the recess at the top of the body. It carries the name, city and time engraved 0.5 mm deep (in the example, «Thomas Weber · BERLIN 2026 · 2:58:34»). Same anodising as the body.',
+    specs: [['Dimensions', '95,9 × 95,9 × 3 mm'], ['Material', 'Aluminium 6061 · CNC'], ['Finish', 'Silver anodised · 0.5 mm engraving']],
     rot: 90, at: [50, 50, 97], explode: 205 },
 ];
 const CENTRO = new THREE.Vector3(50, 50, 50); // centro del cubo montado (mm, STEP)
@@ -223,7 +223,7 @@ async function loadAll() {
 function setModo(m) {
   modo = m;
   parts.forEach(p => { p.fill.material = m === 'material' ? p.colorMat : p.lineMat; });
-  document.getElementById('btnModo').textContent = m === 'material' ? 'dibujo lineal' : 'acabado real';
+  document.getElementById('btnModo').textContent = m === 'material' ? 'line drawing' : 'real finish';
   document.body.classList.toggle('lineal', m === 'lineal');
 }
 
@@ -244,7 +244,7 @@ let spin = 0;
 
 const $ = s => document.querySelector(s);
 const EMBED = document.documentElement.classList.contains('embed');
-const HINT0 = (EMBED ? 'toca una pieza para verla en 3D' : 'toca una pieza · arrastra para girar');
+const HINT0 = (EMBED ? 'tap a part to see it in 3D' : 'tap a part · drag to rotate');
 const slider = $('#slider'), btn = $('#btnExplode'), counter = $('#counter');
 slider.addEventListener('input', () => { explodeTarget = explode = slider.value / 100; });
 btn.addEventListener('click', () => { explodeTarget = explodeTarget > 0.5 ? 0 : 1; });
@@ -276,7 +276,7 @@ function fillPart(i) {
   $('#pSub').textContent = p.subtitulo;
   $('#pNum').textContent = pad(i + 1);
   $('#pOverview').textContent = p.overview;
-  $('#pFuente').innerHTML = p.fuente ? `Fuente: <a href="${p.fuente}" target="_blank" rel="noopener">${p.fuente.replace(/^https?:\/\//, '')}</a>` : '';
+  $('#pFuente').innerHTML = p.fuente ? `Source: <a href="${p.fuente}" target="_blank" rel="noopener">${p.fuente.replace(/^https?:\/\//, '')}</a>` : '';
   $('#pSpecs').innerHTML = p.specs.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
   $('#pCount').textContent = `${pad(i + 1)} / ${pad(PIEZAS.length)}`;
   $('#figLabel').textContent = `fig. ${pad(i + 1)} ${p.nombre.toLowerCase()}`;
@@ -293,14 +293,14 @@ function isolate(i) {
   userZoom = 1; syncControls();
   document.getElementById('right').classList.remove('open');
   showPanel('p');
-  $('#hint').textContent = 'arrastra para girar · pellizca para acercar';
+  $('#hint').textContent = 'drag to rotate · pinch to zoom';
   document.body.classList.add('iso');
 }
 function back() {
   document.getElementById('right').classList.remove('open');
   focusTarget = 0; returning = true; userZoom = 1; syncControls();
   showPanel('a');
-  $('#figLabel').textContent = 'fig. 00 montaje';
+  $('#figLabel').textContent = 'fig. 00 assembly';
   $('#hint').textContent = HINT0;
   document.body.classList.remove('iso');
 }
@@ -391,7 +391,7 @@ function frame(now) {
   slider.value = Math.round(explode * 100);
   slider.style.setProperty('--p', (explode * 100) + '%');
   counter.textContent = String(Math.round(explode * 100)).padStart(3, '0') + '%';
-  btn.textContent = explodeTarget > 0.5 ? 'montar' : 'despiezar';
+  btn.textContent = explodeTarget > 0.5 ? 'assemble' : 'explode';
 
   if (focusTarget === 0 && returning) {
     // volver a la vista isométrica
